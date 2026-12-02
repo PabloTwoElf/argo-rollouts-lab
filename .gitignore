@@ -1,0 +1,4 @@
+bin/
+*.exe
+evidencias/07-canary-v2-100pct.*
+evidencias/08-canary-trafico-100pct.*

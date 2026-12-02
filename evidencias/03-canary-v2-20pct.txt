@@ -1,0 +1,32 @@
+﻿PS C:\rollouts-lab> kubectl argo rollouts set image app-canary web=rollouts-demo:v2 -n rollouts-demo
+PS C:\rollouts-lab> kubectl argo rollouts get rollout app-canary -n rollouts-demo
+
+Name:            app-canary
+Namespace:       rollouts-demo
+Status:          ॥ Paused
+Message:         CanaryPauseStep
+Strategy:        Canary
+  Step:          1/8
+  SetWeight:     20
+  ActualWeight:  20
+Images:          rollouts-demo:v1 (stable)
+                 rollouts-demo:v2 (canary)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       1
+  Ready:         5
+  Available:     5
+
+NAME                                    KIND        STATUS     AGE  INFO
+⟳ app-canary                            Rollout     ॥ Paused   43s  
+├──# revision:2                                                     
+│  └──⧉ app-canary-674c9c49f7           ReplicaSet  ✔ Healthy  12s  canary
+│     └──□ app-canary-674c9c49f7-bgwb4  Pod         ✔ Running  12s  ready:1/1
+└──# revision:1                                                     
+   └──⧉ app-canary-955879d94            ReplicaSet  ✔ Healthy  43s  stable
+      ├──□ app-canary-955879d94-6rl9q   Pod         ✔ Running  43s  ready:1/1
+      ├──□ app-canary-955879d94-9w8p8   Pod         ✔ Running  43s  ready:1/1
+      ├──□ app-canary-955879d94-fr854   Pod         ✔ Running  43s  ready:1/1
+      └──□ app-canary-955879d94-k5bln   Pod         ✔ Running  43s  ready:1/1
+

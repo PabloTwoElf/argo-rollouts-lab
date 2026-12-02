@@ -1,0 +1,33 @@
+﻿PS C:\rollouts-lab> kubectl argo rollouts abort app-canary -n rollouts-demo
+PS C:\rollouts-lab> kubectl argo rollouts get rollout app-canary -n rollouts-demo
+
+Name:            app-canary
+Namespace:       rollouts-demo
+Status:          ✖ Degraded
+Message:         RolloutAborted: Rollout aborted update to revision 3
+Strategy:        Canary
+  Step:          0/8
+  SetWeight:     0
+  ActualWeight:  0
+Images:          rollouts-demo:v2 (stable)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       0
+  Ready:         5
+  Available:     5
+
+NAME                                    KIND        STATUS        AGE    INFO
+⟳ app-canary                            Rollout     ✖ Degraded    2m46s  
+├──# revision:3                                                          
+│  └──⧉ app-canary-7f7b84cc6            ReplicaSet  • ScaledDown  47s    canary
+├──# revision:2                                                          
+│  └──⧉ app-canary-674c9c49f7           ReplicaSet  ✔ Healthy     2m15s  stable
+│     ├──□ app-canary-674c9c49f7-bgwb4  Pod         ✔ Running     2m15s  ready:1/1
+│     ├──□ app-canary-674c9c49f7-sg7gw  Pod         ✔ Running     113s   ready:1/1
+│     ├──□ app-canary-674c9c49f7-4wl9l  Pod         ✔ Running     92s    ready:1/1
+│     ├──□ app-canary-674c9c49f7-4f6vw  Pod         ✔ Running     77s    ready:1/1
+│     └──□ app-canary-674c9c49f7-hggch  Pod         ✔ Running     11s    ready:1/1
+└──# revision:1                                                          
+   └──⧉ app-canary-955879d94            ReplicaSet  • ScaledDown  2m46s  
+

@@ -1,0 +1,31 @@
+﻿PS C:\rollouts-lab> kubectl argo rollouts promote app-bluegreen -n rollouts-demo
+PS C:\rollouts-lab> kubectl argo rollouts get rollout app-bluegreen -n rollouts-demo
+
+Name:            app-bluegreen
+Namespace:       rollouts-demo
+Status:          ✔ Healthy
+Strategy:        BlueGreen
+Images:          rollouts-demo:v1
+                 rollouts-demo:v2 (stable, active)
+Replicas:
+  Desired:       3
+  Current:       6
+  Updated:       3
+  Ready:         3
+  Available:     3
+
+NAME                                       KIND        STATUS     AGE  INFO
+⟳ app-bluegreen                            Rollout     ✔ Healthy  69s  
+├──# revision:2                                                        
+│  └──⧉ app-bluegreen-7cdf7bddb6           ReplicaSet  ✔ Healthy  43s  stable,active
+│     ├──□ app-bluegreen-7cdf7bddb6-6j82f  Pod         ✔ Running  43s  ready:1/1
+│     ├──□ app-bluegreen-7cdf7bddb6-hlgwx  Pod         ✔ Running  43s  ready:1/1
+│     └──□ app-bluegreen-7cdf7bddb6-v48m9  Pod         ✔ Running  43s  ready:1/1
+└──# revision:1                                                        
+   └──⧉ app-bluegreen-6bbfcc7db5           ReplicaSet  ✔ Healthy  69s  delay:4m47s
+      ├──□ app-bluegreen-6bbfcc7db5-4ssnx  Pod         ✔ Running  69s  ready:1/1
+      ├──□ app-bluegreen-6bbfcc7db5-g5vhv  Pod         ✔ Running  68s  ready:1/1
+      └──□ app-bluegreen-6bbfcc7db5-gtnsf  Pod         ✔ Running  68s  ready:1/1
+--- app-bg-active ---
+     50 App v2
+

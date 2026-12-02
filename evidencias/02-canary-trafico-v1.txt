@@ -1,0 +1,4 @@
+﻿PS C:\rollouts-lab> kubectl exec tester -- (50 peticiones HTTP al Service)
+
+     50 App v1
+

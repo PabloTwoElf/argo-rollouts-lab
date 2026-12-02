@@ -1,0 +1,7 @@
+﻿PS C:\rollouts-lab> kubectl exec tester -- (peticiones a app-bg-active y app-bg-preview)
+
+--- app-bg-active ---
+     50 App v1
+--- app-bg-preview ---
+     50 App v2
+
